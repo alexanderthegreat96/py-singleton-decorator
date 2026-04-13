@@ -6,36 +6,8 @@ This module provides a singleton decorator using generic class type to manage an
 ### Basic Example
 
 ```python
-import threading
-from functools import wraps
-from typing import Any, Callable, Dict, Type, TypeVar
+from singleton import singleton
 
-# Generic Class Type
-T = TypeVar("T")
-
-
-# Decorator Using Generic Class Type
-def singleton(cls: Type[T]) -> Callable[..., T]:
-    instances: Dict[Type[T], T] = {}
-    lock = threading.Lock()
-
-    @wraps(cls)
-    def get_instance(*args: Any, **kwargs: Any) -> T:
-        if cls not in instances:
-            with lock:
-                if cls not in instances:
-                    instances[cls] = cls(*args, **kwargs)
-        elif args or kwargs:
-            raise RuntimeError(
-                f"Attempted to re-initialize {cls.__name__} with arguments. "
-                f"Singletons must be accessed without arguments after the first initialization."
-            )
-        return instances[cls]
-
-    return get_instance
-
-
-# Example usage
 @singleton
 class MySingletonClass:
     def __init__(self, value: int):
