@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+bin/
+lib/
+include/
+
+# Pytest & Testing
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+*.db
+nosetests.xml
+coverage.xml
+htmlcov/
+.hypothesis/
+
+# Local configuration & Secrets
+.env
+*.local
+secrets.json
+
+# IDEs
+.vscode/
+.idea/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
